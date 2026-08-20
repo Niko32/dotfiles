@@ -1,0 +1,161 @@
+return {
+	-- { "kylechui/nvim-surround" },
+	{ "https://codeberg.org/andyg/leap.nvim", lazy = false },
+	{ "christoomey/vim-tmux-navigator" },
+	{ "nvim-tree/nvim-web-devicons",          opts = {} },
+	{
+		'nvim-lualine/lualine.nvim',
+		dependencies = { 'nvim-tree/nvim-web-devicons' }
+	},
+	{
+		'nvim-treesitter/nvim-treesitter',
+		lazy = false,
+		build = ':TSUpdate'
+	},
+	{
+		'nvim-treesitter/nvim-treesitter-context',
+		dependencies = { 'nvim-treesitter/nvim-treesitter' },
+		event = 'VeryLazy',
+		opts = {
+			max_lines = 3,
+		},
+	},
+	{
+		'nvim-treesitter/nvim-treesitter-textobjects',
+		branch = 'main',
+		dependencies = { 'nvim-treesitter/nvim-treesitter' },
+		event = 'VeryLazy',
+		config = function()
+			require('nvim-treesitter-textobjects').setup({
+				select = {
+					lookahead = true,
+				},
+			})
+
+			local select = require('nvim-treesitter-textobjects.select').select_textobject
+			local move = require('nvim-treesitter-textobjects.move')
+
+			vim.keymap.set({ 'x', 'o' }, 'af', function() select('@function.outer', 'textobjects') end)
+			vim.keymap.set({ 'x', 'o' }, 'if', function() select('@function.inner', 'textobjects') end)
+			vim.keymap.set({ 'x', 'o' }, 'ac', function() select('@class.outer', 'textobjects') end)
+			vim.keymap.set({ 'x', 'o' }, 'ic', function() select('@class.inner', 'textobjects') end)
+
+			vim.keymap.set({ 'n', 'x', 'o' }, ']m', function() move.goto_next_start('@function.outer', 'textobjects') end)
+			vim.keymap.set({ 'n', 'x', 'o' }, '[m',
+				function() move.goto_previous_start('@function.outer', 'textobjects') end)
+		end,
+	},
+	{ "tpope/vim-fugitive" },
+	{ "lewis6991/gitsigns.nvim" },
+	{ "mason-org/mason.nvim",    opts = {} },
+	{ "neovim/nvim-lspconfig" },
+	{ "simrat39/rust-tools.nvim" },
+	{
+		'dmtrKovalenko/fff.nvim',
+		build = function()
+			-- downloads a prebuilt binary or falls back to cargo build
+			require("fff.download").download_or_build_binary()
+		end,
+		-- for nixos:
+		-- build = "nix run .#release",
+		lazy = false, -- the plugin lazy-initialises itself
+		keys = {
+			{
+				"fz",
+				function()
+					require('fff').live_grep({
+						cwd = vim.g.fff_root,
+						grep = { modes = { 'fuzzy', 'plain' } },
+						renderer = require('config.plugins.fff').test_grep_renderer,
+					})
+				end,
+				desc = 'Live fffuzy grep',
+			},
+			{
+				"fw",
+				function()
+					require('fff').live_grep_under_cursor({
+						cwd = vim.g.fff_root,
+						renderer = require('config.plugins.fff').test_grep_renderer,
+					})
+				end,
+				mode = { 'n', 'x' },
+				desc = 'Search current word / selection',
+			},
+		},
+	},
+	{
+		"mfussenegger/nvim-dap",
+		config = function() require("dap-view").setup({ auto_toggle = true }) end,
+		dependencies = { "igorlfs/nvim-dap-view" },
+	},
+	{
+		"NeogitOrg/neogit",
+		lazy = true,
+		dependencies = {
+			-- Only one of these is needed.
+			"sindrets/diffview.nvim", -- optional
+			"esmuellert/codediff.nvim", -- optional
+
+			-- For a custom log pager
+			"m00qek/baleia.nvim", -- optional
+
+			-- Only one of these is needed.
+			"nvim-telescope/telescope.nvim", -- optional
+			"ibhagwan/fzf-lua",     -- optional
+			"nvim-mini/mini.pick",  -- optional
+			"folke/snacks.nvim",    -- optional
+		},
+		cmd = "Neogit",
+		keys = {
+			{ "<leader>gg", "<cmd>Neogit<cr>", desc = "Show Neogit UI" }
+		}
+	},
+	{
+		"Tronikelis/conflict-marker.nvim",
+		lazy = false,
+		opts = {
+			highlights = true,
+			on_attach = function() end,
+			markers = {
+				start = "^<<<<<<<",
+				ending = "^>>>>>>>",
+				mid = "^=======$",
+				base = "^|||||||",
+			},
+		}
+	},
+	{
+		"esmuellert/codediff.nvim",
+		cmd = "CodeDiff",
+	},
+	{
+		"folke/snacks.nvim",
+		lazy = false,
+		opts = {
+			picker = { enabled = true },
+		},
+	},
+	{
+		"ibhagwan/fzf-lua",
+		lazy = false,
+		opts = {},
+	},
+
+	-- color schemes / themes
+	{
+		-- 'sainnhe/edge',
+		'sainnhe/everforest',
+		lazy = false,
+		priority = 1000,
+		config = function()
+			-- Optionally configure and load the colorscheme
+			-- directly inside the plugin declaration.
+			vim.g.edge_enable_italic = true
+			vim.everforest_enable_italic = true
+			-- vim.cmd.colorscheme('edge')
+			vim.cmd.colorscheme('everforest')
+			vim.g.edge_style = "aura-dim"
+		end
+	}
+}

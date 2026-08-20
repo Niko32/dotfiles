@@ -1,0 +1,13 @@
+require("config.init")
+require("config.lazy")
+require("config.lspconfig")
+require("config.keymap")
+
+require("config.plugins")
+require("config.dap")
+-- require("config.netrw")
+-- require("config.plugins.lualine")
+-- require("config.plugins.telescope")
+-- require("config.plugins.tree-sitter")
+-- require("config.commands")
+-- require("config.mason")

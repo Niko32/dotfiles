@@ -1,0 +1,6 @@
+font-family = "FiraCode Nerd Font"
+font-size = 13
+
+# Map to ctrl o and ctrl i
+keybind = ctrl+super+left=text:\x0f
+keybind = ctrl+super+right=text:\x09

@@ -1,0 +1,25 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cat lazy-lock.json 2>/dev/null | grep -A2 treesitter; find . -path \"*/nvim-treesitter/lua/nvim-treesitter*\" -maxdepth 10 2>/dev/null | head; ls ~/.local/share/nvim/lazy/nvim-treesitter 2>/dev/null | head -30)",
+      "Bash(ls ~/.local/share/nvim/lazy/nvim-treesitter/parser 2>/dev/null; echo \"---\"; find ~/.local/share/nvim -iname \"*go.so\" 2>/dev/null)",
+      "Bash(nvim --clean --headless -c \"lua print\\(vim.treesitter.language.get_lang\\('sh'\\)\\)\" -c 'qa')",
+      "Bash(nvim --headless -u /Users/niko.konzack/.config/nvim/init.lua /tmp/testdir/sub/testfile.go +\"lua vim.defer_fn\\(function\\(\\) print\\('STATUSLINE:'..vim.api.nvim_eval\\('&statusline'\\)\\) vim.cmd\\('qa!'\\) end, 500\\)\")",
+      "Bash(nvim --version)",
+      "Read(//Users/niko.konzack/.local/share/nvim/mason/packages/**)",
+      "Read(//Users/niko.konzack/.local/share/nvim/mason/bin/**)",
+      "Bash(find ~/.local/share/nvim/lazy/nvim-lspconfig/lsp -iname \"lua_ls.lua\" -o -iname \"gopls.lua\" 2>/dev/null | head; echo \"---\"; ls ~/.local/share/nvim/lazy 2>/dev/null | head -30)",
+      "Bash(nvim --headless -u init.lua -c \"edit lua/config/keymap.lua\" -c \"sleep 800m\" -c \"lua print\\(vim.inspect\\(vim.tbl_map\\(function\\(c\\) return c.name end, vim.lsp.get_clients\\(\\)\\)\\)\\)\" -c \"qa\")",
+      "Bash(nvim --headless -u init.lua -c \"lua print\\(vim.fn.executable\\('vtsls'\\), vim.o.runtimepath:match\\('mason'\\) ~= nil\\)\" -c \"qa\")",
+      "Bash(nvim --headless -u init.lua -c \"lua print\\(vim.env.PATH\\)\" -c \"qa\")",
+      "Bash(nvim --headless -u /Users/niko.konzack/.config/nvim/init.lua -c \"edit /tmp/ts-test-niko/test.ts\" -c \"sleep 1500m\" -c \"lua print\\(vim.inspect\\(vim.tbl_map\\(function\\(c\\) return c.name end, vim.lsp.get_clients\\(\\)\\)\\)\\)\" -c \"qa\")",
+      "Bash(grep -n \"zt\\\\|zz\\\\|zb\\\\|win_set_cursor\\\\|line_offset\\\\|top_line\\\\|scroll\" /Users/niko.konzack/.local/share/nvim/lazy/fff.nvim/lua/fff/picker_ui/preview_manager.lua)",
+      "Bash(grep -n \"zt\\\\|zz\\\\|zb\\\\|win_set_cursor\\\\|top_line\\\\|scroll\\\\|center\" /Users/niko.konzack/.local/share/nvim/lazy/fff.nvim/lua/fff/file_picker/preview.lua)",
+      "Bash(grep -rn \"scroll_to_line\\\\|preview.*center\\\\|center.*preview\" /Users/niko.konzack/.local/share/nvim/lazy/fff.nvim/lua/fff/ 2>/dev/null | grep -v \"\\\\.git\")",
+      "Bash(grep -n \"FFF\" /Users/niko.konzack/.local/share/nvim/lazy/fff.nvim/lua/fff/highlights.lua | grep -i \"match\\\\|hl\\\\b\" ; echo ---; grep -rln \"FFFMatch\\\\|fuzzy_match\\\\|MatchRange\\\\|hl_group.*match\\\\|match.*hl_group\" /Users/niko.konzack/.local/share/nvim/lazy/fff.nvim/lua/)",
+      "Bash(find ~/.local/share/nvim/lazy/fff.nvim -iname \"*.lua\" | xargs grep -l \"cwd\\\\|base_path\\\\|root\" 2>/dev/null | head -20)",
+      "Read(//Users/niko.konzack/.local/share/nvim/lazy/fff.nvim/lua/fff/**)",
+      "Bash(ls /Users/niko.konzack/.local/share/nvim/lazy/ | grep -i \"telescope\\\\|snacks\\\\|fzf-lua\")"
+    ]
+  }
+}

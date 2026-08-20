@@ -1,0 +1,15 @@
+*
+
+!.config/
+!.config/ghostty/
+!.config/ghostty/**
+!.config/nvim
+!.config/nvim/**
+!.config/tuicr/
+!.config/tuicr/**
+
+!.agents
+!.agents/**
+
+!.gitignore
+!.tmux.conf
