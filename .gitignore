@@ -1,11 +1,11 @@
 *
 
-!.config/
-!.config/ghostty/
+!.config
+!.config/ghostty
 !.config/ghostty/**
 !.config/nvim
 !.config/nvim/**
-!.config/tuicr/
+!.config/tuicr
 !.config/tuicr/**
 
 !.agents
@@ -13,3 +13,4 @@
 
 !.gitignore
 !.tmux.conf
+!.zshrc
