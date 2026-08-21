@@ -1,12 +1,9 @@
 -- Pin root to the dir nvim was opened with.
--- Walk up to git root if available.
 local arg0 = vim.fn.argv(0)
 local launch_dir = (type(arg0) == "string" and arg0 ~= "" and vim.fn.isdirectory(vim.fn.expand(arg0)) == 1)
 	and vim.fn.fnamemodify(vim.fn.expand(arg0), ":p")
 	or vim.fn.getcwd()
-local git_root = vim.trim(vim.fn.system("git -C " ..
-	vim.fn.shellescape(launch_dir) .. " rev-parse --show-toplevel 2>/dev/null"))
-vim.g.fff_root = (vim.v.shell_error == 0 and git_root ~= "") and git_root or launch_dir
+vim.g.fff_root = launch_dir
 
 require("fff").setup({
 	base_path = vim.g.fff_root,

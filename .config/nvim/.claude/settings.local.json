@@ -19,7 +19,8 @@
       "Bash(grep -n \"FFF\" /Users/niko.konzack/.local/share/nvim/lazy/fff.nvim/lua/fff/highlights.lua | grep -i \"match\\\\|hl\\\\b\" ; echo ---; grep -rln \"FFFMatch\\\\|fuzzy_match\\\\|MatchRange\\\\|hl_group.*match\\\\|match.*hl_group\" /Users/niko.konzack/.local/share/nvim/lazy/fff.nvim/lua/)",
       "Bash(find ~/.local/share/nvim/lazy/fff.nvim -iname \"*.lua\" | xargs grep -l \"cwd\\\\|base_path\\\\|root\" 2>/dev/null | head -20)",
       "Read(//Users/niko.konzack/.local/share/nvim/lazy/fff.nvim/lua/fff/**)",
-      "Bash(ls /Users/niko.konzack/.local/share/nvim/lazy/ | grep -i \"telescope\\\\|snacks\\\\|fzf-lua\")"
+      "Bash(ls /Users/niko.konzack/.local/share/nvim/lazy/ | grep -i \"telescope\\\\|snacks\\\\|fzf-lua\")",
+      "Read(//Users/niko.konzack/**)"
     ]
   }
 }
