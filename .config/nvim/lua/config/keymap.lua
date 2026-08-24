@@ -14,19 +14,19 @@ vim.keymap.set("n", "<C-Right>", "<C-i>", { desc = "Jump forward" })
 -- LSP
 vim.keymap.set("n", "gd", vim.lsp.buf.definition, { desc = "Go to definition" })
 vim.keymap.set("n", "grr", function()
-	require("fzf-lua").lsp_references()
+	require("fzf-lua").lsp_references({ jump1 = true, includeDeclaration = false })
 end, { desc = "LSP references (fzf-lua)" })
 vim.keymap.set("n", "gri", function()
-	require("fzf-lua").lsp_implementations()
+	require("fzf-lua").lsp_implementations({ jump1 = true })
 end, { desc = "LSP implementations (fzf-lua)" })
 vim.keymap.set("n", "<leader>k", vim.diagnostic.open_float)
 
--- copy current buffer path
+-- copy current buffer path with cursor line
 vim.keymap.set("n", "<leader>cp", function()
-	local path = vim.fn.expand("%:p")
+	local path = vim.fn.expand("%:p") .. ":" .. vim.fn.line(".")
 	vim.fn.setreg("+", path)
 	print("Copied: " .. path)
-end, { desc = "Copy file path" })
+end, { desc = "Copy file path with line" })
 
 -- Yank to system clipboard
 vim.keymap.set({ "n", "v" }, "<leader>y", '"+y', { desc = "Yank to system clipboard" })
