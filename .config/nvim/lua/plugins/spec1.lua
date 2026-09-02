@@ -1,8 +1,12 @@
 return {
 	-- { "kylechui/nvim-surround" },
-	{ "https://codeberg.org/andyg/leap.nvim", lazy = false },
+	{
+		"https://codeberg.org/andyg/leap.nvim",
+		commit = "a5e9dfb",
+		lazy = false,
+	},
 	{ "christoomey/vim-tmux-navigator" },
-	{ "nvim-tree/nvim-web-devicons",          opts = {} },
+	{ "nvim-tree/nvim-web-devicons",   opts = {} },
 	{
 		'nvim-lualine/lualine.nvim',
 		dependencies = { 'nvim-tree/nvim-web-devicons' }
@@ -10,7 +14,10 @@ return {
 	{
 		'nvim-treesitter/nvim-treesitter',
 		lazy = false,
-		build = ':TSUpdate'
+		build = ':TSUpdate',
+		config = function()
+			require('nvim-treesitter').install({ 'proto' })
+		end,
 	},
 	{
 		'nvim-treesitter/nvim-treesitter-context',
@@ -139,7 +146,40 @@ return {
 	{
 		"ibhagwan/fzf-lua",
 		lazy = false,
-		opts = {},
+		opts = {
+			previewers = {
+				builtin = {
+					treesitter = {
+						context = { max_lines = 3, trim_scope = "outer" },
+					},
+				},
+			},
+		},
+	},
+
+	{
+		"L3MON4D3/LuaSnip",
+		version = "v2.*",
+		build = "make install_jsregexp",
+		event = "InsertEnter",
+		config = function()
+			local luasnip = require("luasnip")
+			require("luasnip.loaders.from_vscode").lazy_load({
+				paths = { vim.fn.stdpath("config") .. "/snippets" },
+			})
+
+			-- <Tab> expands the trigger word / jumps to the next tabstop
+			vim.keymap.set({ "i", "s" }, "<Tab>", function()
+				if luasnip.expand_or_jumpable() then
+					luasnip.expand_or_jump()
+				else
+					vim.api.nvim_feedkeys(vim.keycode("<Tab>"), "n", false)
+				end
+			end, { desc = "Snippet expand or jump" })
+			vim.keymap.set({ "i", "s" }, "<S-Tab>", function()
+				if luasnip.jumpable(-1) then luasnip.jump(-1) end
+			end, { desc = "Snippet jump back" })
+		end,
 	},
 
 	-- color schemes / themes

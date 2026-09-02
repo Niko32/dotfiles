@@ -26,4 +26,17 @@ function _G.MyLineNr()                                       -- relative line nu
 	end
 end
 
-vim.opt.statuscolumn = "%!v:lua.MyLineNr()"
+vim.opt.statuscolumn = "%s%=%{v:lua.MyLineNr()}"
+
+-- Folding: treesitter-based, all folds open on file load
+vim.opt.foldmethod = "expr"
+vim.opt.foldexpr = "v:lua.vim.treesitter.foldexpr()"
+vim.opt.foldlevel = 1
+vim.opt.foldlevelstart = 1
+vim.opt.foldtext = ""                        -- show first line of fold with its normal syntax colors
+vim.api.nvim_create_autocmd("ColorScheme", { -- keep fold line colorful: no grey override
+	callback = function()
+		vim.api.nvim_set_hl(0, "Folded", { bg = "none" })
+	end,
+})
+vim.api.nvim_set_hl(0, "Folded", { bg = "none" })

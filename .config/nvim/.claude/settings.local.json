@@ -20,7 +20,15 @@
       "Bash(find ~/.local/share/nvim/lazy/fff.nvim -iname \"*.lua\" | xargs grep -l \"cwd\\\\|base_path\\\\|root\" 2>/dev/null | head -20)",
       "Read(//Users/niko.konzack/.local/share/nvim/lazy/fff.nvim/lua/fff/**)",
       "Bash(ls /Users/niko.konzack/.local/share/nvim/lazy/ | grep -i \"telescope\\\\|snacks\\\\|fzf-lua\")",
-      "Read(//Users/niko.konzack/**)"
+      "Read(//Users/niko.konzack/**)",
+      "Bash(xargs -n1 basename)",
+      "Bash(nvim --headless -c \"lua require\\('nvim-treesitter'\\).install\\({'proto'}\\)\" -c \"sleep 3\" -c \"qa\")",
+      "Bash(nvim --headless -c \"lua print\\(vim.inspect\\(require\\('nvim-treesitter.config'\\).get_installed and require\\('nvim-treesitter.config'\\).get_installed\\(\\) or 'n/a'\\)\\)\" -c \"qa\")",
+      "Bash(nvim --headless -c \"lua dofile\\('lua/config/snippets.lua'\\)\" -c \"q\")",
+      "Bash(nvim --headless -c \"Lazy! sync\" -c \"qa\")",
+      "Bash(nvim --headless t.php -c startinsert -c 'lua vim.defer_fn\\(function\\(\\) *)",
+      "Bash(nvim --headless t.php -c 'lua require\\(\"lazy\"\\).load\\({plugins={\"LuaSnip\"}}\\); require\\(\"luasnip.loaders\"\\).load_lazy_loaded\\(0\\); local s=require\\(\"luasnip\"\\).get_snippets\\(\"php\"\\); print\\(\"count=\"..#s\\); if s[1] then print\\(s[1].trigger\\) end' -c 'qa!')",
+      "Bash(nvim --headless t.php -c 'lua *)"
     ]
   }
 }

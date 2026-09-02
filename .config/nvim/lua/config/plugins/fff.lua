@@ -16,6 +16,9 @@ require("fff").setup({
 		preview_size = 0.40,
 		height = 0.90,
 	},
+	preview = {
+		wrap_lines = true,
+	},
 	hl = {
 		grep_match = "FFFGrepMatch",
 	},

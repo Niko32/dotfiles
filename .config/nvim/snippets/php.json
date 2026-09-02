@@ -1,0 +1,14 @@
+{
+  "logger debug": {
+    "prefix": "logg",
+    "body": [
+      "\\\\TravelLib\\\\Service\\\\Logger\\\\Logger::getLogger()->debug(",
+      "    '${1:message}',",
+      "    [",
+      "        '${2:key}' => ${3:100000},",
+      "    ]",
+      ");$0"
+    ],
+    "description": "TravelLib logger debug call"
+  }
+}
