@@ -127,6 +127,7 @@ alias nvimc="nvim ~/.config/nvim"
 alias ls="eza"
 alias fp="git push --force"
 alias db="go tool task debug-combined"
+alias gmc="git merge --continue"
 
 export SSH_SK_PROVIDER=/usr/local/lib/libsk-libfido2.dylib
 export PATH="/opt/homebrew/opt/mysql-client/bin:$PATH"

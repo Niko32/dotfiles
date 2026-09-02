@@ -4,3 +4,5 @@ font-size = 13
 # Map to ctrl o and ctrl i
 keybind = ctrl+super+left=text:\x0f
 keybind = ctrl+super+right=text:\x09
+
+scrollback-limit = 100000000
