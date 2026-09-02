@@ -1,4 +1,4 @@
-theme = "catppuccin-mocha"
+theme = "everforest-dark"
 diff_view = "side-by-side"   # or "unified"
 ignore_whitespace = true    # ignore all whitespace in local VCS diffs
 appearance = "system"        # or "dark" / "light"
