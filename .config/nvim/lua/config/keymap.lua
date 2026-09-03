@@ -28,6 +28,9 @@ vim.keymap.set("n", "<leader>cp", function()
 	print("Copied: " .. path)
 end, { desc = "Copy file path with line" })
 
+-- go: calls on enclosing method's receiver
+vim.keymap.set("n", "<leader>rc", "<cmd>GoReceiverCalls<CR>", { desc = "Go receiver calls" })
+
 -- Yank to system clipboard
 vim.keymap.set({ "n", "v" }, "<leader>y", '"+y', { desc = "Yank to system clipboard" })
 

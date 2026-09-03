@@ -6,7 +6,6 @@ return {
 		lazy = false,
 	},
 	{ "christoomey/vim-tmux-navigator" },
-	{ "nvim-tree/nvim-web-devicons",   opts = {} },
 	{
 		'nvim-lualine/lualine.nvim',
 		dependencies = { 'nvim-tree/nvim-web-devicons' }
@@ -54,7 +53,7 @@ return {
 	},
 	{ "tpope/vim-fugitive" },
 	{ "lewis6991/gitsigns.nvim" },
-	{ "mason-org/mason.nvim",    opts = {} },
+	{ "mason-org/mason.nvim",          opts = {} },
 	{ "neovim/nvim-lspconfig" },
 	{ "simrat39/rust-tools.nvim" },
 	{
@@ -137,13 +136,6 @@ return {
 		cmd = "CodeDiff",
 	},
 	{
-		"folke/snacks.nvim",
-		lazy = false,
-		opts = {
-			picker = { enabled = true },
-		},
-	},
-	{
 		"ibhagwan/fzf-lua",
 		lazy = false,
 		opts = {
@@ -181,6 +173,19 @@ return {
 			end, { desc = "Snippet jump back" })
 		end,
 	},
-
-	-- color schemes / themes
+	-- {
+	-- 	"kndndrj/nvim-dbee",
+	-- 	dependencies = {
+	-- 		"MunifTanjim/nui.nvim",
+	-- 	},
+	-- 	build = function()
+	-- 		-- Install tries to automatically detect the install method.
+	-- 		-- if it fails, try calling it with one of these parameters:
+	-- 		--    "curl", "wget", "bitsadmin", "go"
+	-- 		require("dbee").install()
+	-- 	end,
+	-- 	config = function()
+	-- 		require("dbee").setup( --[[optional config]])
+	-- 	end,
+	-- },
 }
