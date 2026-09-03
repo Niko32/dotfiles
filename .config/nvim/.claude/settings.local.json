@@ -28,7 +28,11 @@
       "Bash(nvim --headless -c \"Lazy! sync\" -c \"qa\")",
       "Bash(nvim --headless t.php -c startinsert -c 'lua vim.defer_fn\\(function\\(\\) *)",
       "Bash(nvim --headless t.php -c 'lua require\\(\"lazy\"\\).load\\({plugins={\"LuaSnip\"}}\\); require\\(\"luasnip.loaders\"\\).load_lazy_loaded\\(0\\); local s=require\\(\"luasnip\"\\).get_snippets\\(\"php\"\\); print\\(\"count=\"..#s\\); if s[1] then print\\(s[1].trigger\\) end' -c 'qa!')",
-      "Bash(nvim --headless t.php -c 'lua *)"
+      "Bash(nvim --headless t.php -c 'lua *)",
+      "Bash(command -v mago)",
+      "Bash(mago fmt *)",
+      "Bash(nvim --headless -c \"e t.php\" -c \"w\" -c \"q\")",
+      "Bash(nvim --headless -c \"e t2.php\" -c \"sleep 1\" -c \"w\" -c \"q\")"
     ]
   }
 }

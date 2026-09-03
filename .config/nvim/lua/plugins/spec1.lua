@@ -188,4 +188,16 @@ return {
 	-- 		require("dbee").setup( --[[optional config]])
 	-- 	end,
 	-- },
+	{
+		'calvinludwig/mago.nvim',
+		ft = 'php', -- Load only for PHP files
+		opts = {
+			logging = {
+				notify = true,
+				write_to_log = false,
+				min_level = 'INFO',
+				log_file = nil,
+			},
+		},
+	},
 }

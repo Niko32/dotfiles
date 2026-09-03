@@ -82,7 +82,7 @@ vim.api.nvim_create_autocmd("BufWritePre", {
 })
 
 vim.api.nvim_create_autocmd("BufWritePre", {
-	pattern = { "*.go", "*.lua" },
+	pattern = { "*.go", "*.lua", "*.php" },
 	callback = function()
 		vim.lsp.buf.format({ async = false })
 	end,
