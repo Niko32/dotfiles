@@ -30,6 +30,20 @@ require("lazy").setup({
   -- Configure any other settings here. See the documentation for more details.
   -- colorscheme that will be used when installing plugins.
   install = { colorscheme = { "habamax" } },
-  -- automatically check for plugin updates
-  checker = { enabled = true },
+  -- automatically check for plugin updates, without the "updates available" popup
+  checker = { enabled = true, notify = false },
+})
+
+-- Automatically update plugins, at most once per day
+vim.api.nvim_create_autocmd("User", {
+  pattern = "VeryLazy",
+  callback = function()
+    local stamp = vim.fn.stdpath("state") .. "/lazy-last-update"
+    local today = os.date("%Y-%m-%d")
+    if vim.fn.filereadable(stamp) == 1 and vim.fn.readfile(stamp)[1] == today then
+      return
+    end
+    vim.fn.writefile({ today }, stamp)
+    require("lazy").update({ show = false })
+  end,
 })
