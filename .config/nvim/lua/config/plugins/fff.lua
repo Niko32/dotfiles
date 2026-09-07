@@ -25,70 +25,44 @@ require("fff").setup({
 })
 
 vim.api.nvim_set_hl(0, "FFFGrepMatch", { fg = "#ffff00", bold = true })
-vim.api.nvim_set_hl(0, "FFFTestFile", { fg = "#7aa2f7", italic = true })
-vim.api.nvim_set_hl(0, "FFFMockFile", { fg = "#bb9af7", italic = true })
 
--- Highlight test/mock files differently in live grep
-local path_hl_rules = {
-	{
-		hl = "FFFTestFile",
-		match = function(path)
-			return path:match("_test%.%w+$")
-				or path:match("%.test%.%w+$")
-				or path:match("%.spec%.%w+$")
-				or path:match("_spec%.%w+$")
-		end,
-	},
-	{
-		hl = "FFFMockFile",
-		match = function(path)
-			return path:match("[/_%.]mocks?[/_%.]") or path:match("^mocks?[/_%.]")
-		end,
-	},
-}
-
-local function hl_group_for_path(path)
-	if not path then return nil end
-	for _, rule in ipairs(path_hl_rules) do
-		if rule.match(path) then return rule.hl end
-	end
-	return nil
+-- Drop test/mock files from live grep results entirely.
+local function is_excluded(path)
+	if not path then return false end
+	return path:match("_test%.%w+$") ~= nil
+		or path:match("%.test%.%w+$") ~= nil
+		or path:match("%.spec%.%w+$") ~= nil
+		or path:match("_spec%.%w+$") ~= nil
+		or path:match("[/_%.]mocks?[/_%.]") ~= nil
+		or path:match("^mocks?[/_%.]") ~= nil
 end
 
 local grep_renderer = require("fff.picker_ui.grep_renderer")
-local test_grep_renderer = setmetatable({}, { __index = grep_renderer })
 
-test_grep_renderer.apply_highlights = function(item, ctx, item_idx, buf, ns_id, line_idx, line_content)
-	grep_renderer.apply_highlights(item, ctx, item_idx, buf, ns_id, line_idx, line_content)
-
-	local hl_group = hl_group_for_path(item.relative_path)
-	if hl_group then
-		local row = line_idx - 1
-		if item._has_group_header then
-			vim.api.nvim_buf_set_extmark(buf, ns_id, row - 1, 0, {
-				end_col = 0,
-				end_row = row,
-				hl_group = hl_group,
-				hl_eol = true,
-				priority = 50,
-			})
+if not grep_renderer._filtered_search then
+	local orig_search = grep_renderer.search
+	grep_renderer.search = function(...)
+		local result = orig_search(...)
+		if type(result) == "table" and type(result.items) == "table" then
+			local kept = {}
+			for _, item in ipairs(result.items) do
+				if not is_excluded(item.relative_path) then table.insert(kept, item) end
+			end
+			local dropped = #result.items - #kept
+			result.items = kept
+			if dropped > 0 and type(result.total_matched) == "number" then
+				result.total_matched = math.max(0, result.total_matched - dropped)
+			end
 		end
-		vim.api.nvim_buf_set_extmark(buf, ns_id, row, 0, {
-			end_col = 0,
-			end_row = row + 1,
-			hl_group = hl_group,
-			hl_eol = true,
-			priority = 50,
-		})
+		return result
 	end
+	grep_renderer._filtered_search = true
 end
 
 vim.keymap.set("n", "<leader>fg", function()
-	require("fff").live_grep({ cwd = vim.g.fff_root, renderer = test_grep_renderer })
+	require("fff").live_grep({ cwd = vim.g.fff_root })
 end, { desc = "Live Grep" })
 
 vim.keymap.set("n", "<leader>ff", function()
 	require("fff").find_files({ cwd = vim.g.fff_root })
 end, { desc = "Find Files" })
-
-return { test_grep_renderer = test_grep_renderer }

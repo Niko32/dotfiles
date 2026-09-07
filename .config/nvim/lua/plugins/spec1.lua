@@ -69,10 +69,10 @@ return {
 			{
 				"fz",
 				function()
+					require('config.plugins.fff') -- installs test/mock grep filter
 					require('fff').live_grep({
 						cwd = vim.g.fff_root,
 						grep = { modes = { 'fuzzy', 'plain' } },
-						renderer = require('config.plugins.fff').test_grep_renderer,
 					})
 				end,
 				desc = 'Live fffuzy grep',
@@ -80,9 +80,9 @@ return {
 			{
 				"fw",
 				function()
+					require('config.plugins.fff') -- installs test/mock grep filter
 					require('fff').live_grep_under_cursor({
 						cwd = vim.g.fff_root,
-						renderer = require('config.plugins.fff').test_grep_renderer,
 					})
 				end,
 				mode = { 'n', 'x' },
