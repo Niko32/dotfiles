@@ -139,6 +139,13 @@ return {
 		"ibhagwan/fzf-lua",
 		lazy = false,
 		opts = {
+			winopts = {
+				width = 0.95,
+				height = 0.9,
+				preview = { horizontal = "right:55%" },
+			},
+			-- shorten leading dirs (trim on the left), keep filename intact
+			defaults = { path_shorten = 4 },
 			previewers = {
 				builtin = {
 					treesitter = {

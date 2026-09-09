@@ -40,3 +40,12 @@ vim.api.nvim_create_autocmd("ColorScheme", { -- keep fold line colorful: no grey
 	end,
 })
 vim.api.nvim_set_hl(0, "Folded", { bg = "none" })
+
+-- Auto-open the fold under the cursor when moving onto a closed one
+vim.api.nvim_create_autocmd({ "CursorMoved", "CursorMovedI" }, {
+	callback = function()
+		if vim.fn.foldclosed(vim.fn.line(".")) ~= -1 then
+			vim.cmd("normal! zv")
+		end
+	end,
+})

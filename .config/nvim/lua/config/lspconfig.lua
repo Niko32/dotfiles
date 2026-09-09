@@ -3,27 +3,6 @@ vim.o.completeopt = "menuone,noinsert,noselect"
 vim.lsp.enable("lua_ls")
 vim.lsp.enable("gopls")
 
-vim.keymap.set("n", "grr", function()
-	-- jump directly if there is only one reference
-	local params = vim.lsp.util.make_position_params(0, "utf-8")
-	params.context = { includeDeclaration = false }
-	vim.lsp.buf_request(0, "textDocument/references", params, function(err, result)
-		if err or not result or #result == 0 then
-			vim.lsp.buf.references({ includeDeclaration = false })
-			return
-		end
-		if #result == 1 then
-			vim.lsp.util.show_document(result[1], "utf-8", { reuse_win = true, focus = true })
-		else
-			vim.fn.setqflist({}, " ", {
-				title = "References",
-				items = vim.lsp.util.locations_to_items(result, "utf-8"),
-			})
-			vim.cmd("copen")
-		end
-	end)
-end)
-
 -- Close reference window when pressing enter
 vim.api.nvim_create_autocmd("FileType", {
 	pattern = "qf",
