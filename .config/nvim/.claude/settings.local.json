@@ -32,7 +32,9 @@
       "Bash(command -v mago)",
       "Bash(mago fmt *)",
       "Bash(nvim --headless -c \"e t.php\" -c \"w\" -c \"q\")",
-      "Bash(nvim --headless -c \"e t2.php\" -c \"sleep 1\" -c \"w\" -c \"q\")"
+      "Bash(nvim --headless -c \"e t2.php\" -c \"sleep 1\" -c \"w\" -c \"q\")",
+      "Bash(luajit -e 'loadfile\\(\"lua/config/keymap.lua\"\\)')",
+      "Bash(nvim --headless -c 'lua local e=require\\(\"fzf-lua.make_entry\"\\) local o={_fmt={to=function\\(p\\) if p:match\\(\"_test%%.%%w+$\"\\) then return \"\\\\27[48;5;236m\"..p end return p end}} print\\(vim.inspect\\(e.file\\(\"foo/bar_test.go:12:3: x\", o\\)\\)\\) print\\(vim.inspect\\(e.file\\(\"foo/bar.go:12:3: x\", o\\)\\)\\)' -c 'qa!')"
     ]
   }
 }

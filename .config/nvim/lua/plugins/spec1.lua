@@ -21,7 +21,9 @@ return {
 	{
 		'nvim-treesitter/nvim-treesitter-context',
 		dependencies = { 'nvim-treesitter/nvim-treesitter' },
-		event = 'VeryLazy',
+		-- eager: fzf-lua's preview only renders context if this module is
+		-- already loaded (previewer/builtin.lua checks package.loaded)
+		lazy = false,
 		opts = {
 			max_lines = 3,
 		},
@@ -149,7 +151,9 @@ return {
 			previewers = {
 				builtin = {
 					treesitter = {
-						context = { max_lines = 3, trim_scope = "outer" },
+						enabled = true,
+						-- same sticky header as in-buffer treesitter-context
+						context = { max_lines = 3, trim_scope = "outer", multiline_threshold = 1 },
 					},
 				},
 			},
@@ -195,18 +199,18 @@ return {
 	-- 		require("dbee").setup( --[[optional config]])
 	-- 	end,
 	-- },
-	{
-		'calvinludwig/mago.nvim',
-		ft = 'php', -- Load only for PHP files
-		opts = {
-			logging = {
-				notify = true,
-				write_to_log = false,
-				min_level = 'INFO',
-				log_file = nil,
-			},
-		},
-	},
+	-- {
+	-- 	'calvinludwig/mago.nvim',
+	-- 	ft = 'php', -- Load only for PHP files
+	-- 	opts = {
+	-- 		logging = {
+	-- 			notify = true,
+	-- 			write_to_log = false,
+	-- 			min_level = 'INFO',
+	-- 			log_file = nil,
+	-- 		},
+	-- 	},
+	-- },
 	{
 		"kndndrj/nvim-dbee",
 		dependencies = {

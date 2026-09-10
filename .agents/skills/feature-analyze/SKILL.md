@@ -1,1 +1,0 @@
-/Users/niko.konzack/Repos/Check/pr-ai-dev-workspace/.agents/skills/feature-analyze/SKILL.md
