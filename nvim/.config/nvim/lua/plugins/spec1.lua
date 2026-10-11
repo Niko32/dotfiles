@@ -184,33 +184,6 @@ return {
 			end, { desc = "Snippet jump back" })
 		end,
 	},
-	-- {
-	-- 	"kndndrj/nvim-dbee",
-	-- 	dependencies = {
-	-- 		"MunifTanjim/nui.nvim",
-	-- 	},
-	-- 	build = function()
-	-- 		-- Install tries to automatically detect the install method.
-	-- 		-- if it fails, try calling it with one of these parameters:
-	-- 		--    "curl", "wget", "bitsadmin", "go"
-	-- 		require("dbee").install()
-	-- 	end,
-	-- 	config = function()
-	-- 		require("dbee").setup( --[[optional config]])
-	-- 	end,
-	-- },
-	-- {
-	-- 	'calvinludwig/mago.nvim',
-	-- 	ft = 'php', -- Load only for PHP files
-	-- 	opts = {
-	-- 		logging = {
-	-- 			notify = true,
-	-- 			write_to_log = false,
-	-- 			min_level = 'INFO',
-	-- 			log_file = nil,
-	-- 		},
-	-- 	},
-	-- },
 	{
 		"kndndrj/nvim-dbee",
 		dependencies = {
@@ -229,5 +202,11 @@ return {
 	{
 		"aserowy/tmux.nvim",
 		config = function() require("tmux").setup() end
-	}
+	},
+	{
+  'chomosuke/typst-preview.nvim',
+  ft = 'typst',
+  version = '1.*',
+  opts = {}, -- lazy.nvim will implicitly calls `setup {}`
+}
 }
