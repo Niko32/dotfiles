@@ -129,6 +129,7 @@ alias fp="git push --force"
 alias db="go tool task debug-combined"
 alias gmc="git merge --continue"
 alias php-tests="docker exec pauschalreise_php-fpm php /var/www/urlaub/vendor/bin/phpunit -c /var/www/urlaub/test/ibe/phpunit.xml"
+alias stow="stow -t ~"
 
 export SSH_SK_PROVIDER=/usr/local/lib/libsk-libfido2.dylib
 export PATH="/opt/homebrew/opt/mysql-client/bin:$PATH"
