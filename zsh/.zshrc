@@ -132,8 +132,6 @@ alias php-tests="docker exec pauschalreise_php-fpm php /var/www/urlaub/vendor/bi
 alias stow="stow -t ~"
 
 export SSH_SK_PROVIDER=/usr/local/lib/libsk-libfido2.dylib
-export PATH="/opt/homebrew/opt/mysql-client/bin:$PATH"
-export PATH="/opt/homebrew/opt/openjdk@26/bin:$PATH"
 export GOLANGCI_LINT_CACHE="$HOME/.cache/golangci-lint"
 
 # Open paths with file number like /path/to/smth:213
@@ -144,3 +142,7 @@ nvim() {
     command nvim "$@"
   fi
 }
+
+export NVM_DIR="$HOME/.nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
+[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion

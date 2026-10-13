@@ -2,6 +2,7 @@ vim.o.completeopt = "menuone,noinsert,noselect"
 
 vim.lsp.enable("lua_ls")
 vim.lsp.enable("gopls")
+vim.lsp.enable("tinymist")
 
 -- Close reference window when pressing enter
 vim.api.nvim_create_autocmd("FileType", {
