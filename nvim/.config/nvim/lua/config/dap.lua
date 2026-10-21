@@ -38,6 +38,30 @@ dap.adapters.php = {
 	command = "xdebug.sh",
 }
 
+-- Swift debugging via lldb-dap (ships with the Swift/LLVM toolchain)
+dap.adapters.lldb = {
+	type = "executable",
+	command = "lldb-dap",
+	name = "lldb",
+}
+
+dap.configurations.swift = {
+	{
+		name = "Launch",
+		type = "lldb",
+		request = "launch",
+		program = function()
+			-- default to the first debug build product
+			local cwd = vim.fn.getcwd()
+			local default = cwd .. "/.build/debug/"
+			return vim.fn.input("Path to executable: ", default, "file")
+		end,
+		cwd = "${workspaceFolder}",
+		stopOnEntry = false,
+		args = {},
+	},
+}
+
 vim.keymap.set("n", "<F5>", dap.continue)
 vim.keymap.set("n", "<F10>", dap.step_over)
 vim.keymap.set("n", "<F11>", dap.step_into)

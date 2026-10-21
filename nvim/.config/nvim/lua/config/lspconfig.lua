@@ -4,6 +4,21 @@ vim.lsp.enable("lua_ls")
 vim.lsp.enable("gopls")
 vim.lsp.enable("tinymist")
 
+-- Swift / Apple development (sourcekit-lsp ships with the Swift toolchain)
+vim.lsp.config("sourcekit", {
+	cmd = { "sourcekit-lsp" },
+	filetypes = { "swift", "objc", "objcpp", "c", "cpp" },
+	root_markers = {
+		"Package.swift",
+		"buildServer.json",
+		"*.xcodeproj",
+		"*.xcworkspace",
+		"compile_commands.json",
+		".git",
+	},
+})
+vim.lsp.enable("sourcekit")
+
 -- Close reference window when pressing enter
 vim.api.nvim_create_autocmd("FileType", {
 	pattern = "qf",
@@ -63,7 +78,7 @@ vim.api.nvim_create_autocmd("BufWritePre", {
 
 vim.api.nvim_create_autocmd("BufWritePre", {
 	-- pattern = { "*.go", "*.lua", "*.php" },
-	pattern = { "*.go", "*.lua" },
+	pattern = { "*.go", "*.lua", "*.swift" },
 	callback = function()
 		vim.lsp.buf.format({ async = false })
 	end,

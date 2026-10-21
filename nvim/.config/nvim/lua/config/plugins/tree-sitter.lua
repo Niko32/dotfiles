@@ -1,4 +1,4 @@
-local parsers = { 'rust', 'go', 'php', 'bash', 'lua', 'markdown', 'yaml', 'json' }
+local parsers = { 'rust', 'go', 'php', 'bash', 'lua', 'markdown', 'yaml', 'json', 'swift' }
 
 require('nvim-treesitter').install(parsers)
 
