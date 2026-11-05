@@ -41,6 +41,15 @@ vim.api.nvim_create_autocmd("ColorScheme", { -- keep fold line colorful: no grey
 })
 vim.api.nvim_set_hl(0, "Folded", { bg = "none" })
 
+-- In the fugitive :Git status buffer, open files directly into a diff view
+vim.api.nvim_create_autocmd("FileType", {
+	pattern = "fugitive",
+	callback = function()
+		vim.keymap.set("n", "<CR>", "<Plug>fugitive:<CR>:Gvdiffsplit<CR>",
+			{ buffer = true, remap = true, silent = true, desc = "Open file in diff view" })
+	end,
+})
+
 -- Auto-open the fold under the cursor when moving onto a closed one
 vim.api.nvim_create_autocmd({ "CursorMoved", "CursorMovedI" }, {
 	callback = function()
