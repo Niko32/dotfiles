@@ -106,7 +106,7 @@ source $ZSH/oh-my-zsh.sh
 # export SSH_AUTH_SOCK="$HOME/.ssh/agent"
 export SSH_SK_PROVIDER=/usr/local/lib/libsk-libfido2.dylib
 export GOPRIVATE=bitbucket.org/check24/*
-export EDITOR=/opt/homebrew/bin/nvim
+export EDITOR=/usr/bin/nvim
 
 export PATH="/opt/homebrew/bin:$PATH"
 export PATH="$HOME/.local/bin:$PATH"

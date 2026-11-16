@@ -1,7 +1,8 @@
 -- ######## Custom window -> workspace assignments ########
+-- Follow newly opened windows to their assigned workspaces.
 
-hl.window_rule({match = {class = "^(discord)$" },           workspace = "2 silent"})
-hl.window_rule({match = {class = "^([Ss]potify)$" },        workspace = "2 silent"})
-hl.window_rule({match = {class = "^(firefox)$" },           workspace = "3 silent"})
-hl.window_rule({match = {class = "^(steam)$" },             workspace = "4 silent"})
-hl.window_rule({match = {class = "^(steam_app).*" },        workspace = "5 silent"})
+hl.window_rule({match = {class = "^(discord)$" },           workspace = "2"})
+hl.window_rule({match = {class = "^([Ss]potify)$" },        workspace = "2"})
+hl.window_rule({match = {class = "^(firefox)$" },           workspace = "3"})
+hl.window_rule({match = {class = "^(steam)$" },             workspace = "4"})
+hl.window_rule({match = {class = "^(steam_app).*" },        workspace = "5"})
