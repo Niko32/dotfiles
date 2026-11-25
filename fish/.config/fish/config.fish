@@ -11,6 +11,7 @@ if status is-interactive
         function starship_transient_prompt_func
             starship module character
         end
+
         starship init fish | source
         if functions -q enable_transience
             enable_transience
@@ -24,6 +25,9 @@ if status is-interactive
 
 	# Abbreviations
     abbr -a ffprobe 'ffprobe -hide_banner'
+	if set -q WSL_DISTRO_NAME
+		abbr -a cdw 'cd /mnt/c/Users/nikok'
+	end
 
     # Aliases
     # kitty doesn't clear properly so we need to do this weird printing
@@ -44,3 +48,7 @@ source ~/.config/fish/auto-Hypr.fish
 
 # Pi
 fish_add_path "/home/niko/.pi/agent/bin"
+
+if set -q WSL_DISTRO_NAME
+    fish_add_path "/mnt/c/Users/nikok/.pi/agent/bin"
+end
