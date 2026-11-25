@@ -1,15 +1,20 @@
 # Commands to run in interactive sessions can go here
 if status is-interactive
+    # Path
+	fish_add_path "/opt/nvim-linux-x86_64/bin"
+
     # No greeting
     set fish_greeting
 
-    # Use starship
-    function starship_transient_prompt_func
-        starship module character
-    end
-    if test "$TERM" != "linux"
+    # Use Starship when installed; otherwise keep the default prompt.
+    if test "$TERM" != "linux"; and command -q starship
+        function starship_transient_prompt_func
+            starship module character
+        end
         starship init fish | source
-        enable_transience
+        if functions -q enable_transience
+            enable_transience
+        end
     end
     
     # Colors

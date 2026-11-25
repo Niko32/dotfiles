@@ -1,2 +1,4 @@
 
-source "$HOME/.local/share/../bin/env.fish"
+if test -r "$HOME/.local/bin/env.fish"
+    source "$HOME/.local/bin/env.fish"
+end

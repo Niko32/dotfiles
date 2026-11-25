@@ -1,5 +1,6 @@
 {
-  "lastChangelogVersion": "1.2.0",
+  "lastChangelogVersion": "1.6.1",
   "defaultProvider": "anthropic",
-  "defaultModel": "claude-opus-4-8"
+  "defaultModel": "claude-opus-4-8",
+  "deviceId": "49f6c496-d78b-408a-8c8a-b148cce5fc5e"
 }
