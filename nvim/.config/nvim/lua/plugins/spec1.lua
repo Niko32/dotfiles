@@ -12,10 +12,13 @@ return {
 	},
 	{
 		'nvim-treesitter/nvim-treesitter',
+		branch = 'main',
 		lazy = false,
 		build = ':TSUpdate',
 		config = function()
-			require('nvim-treesitter').install({ 'proto' })
+			local treesitter = require('nvim-treesitter')
+			treesitter.setup({ install_dir = vim.fn.stdpath('data') .. '/site' })
+			treesitter.install({ 'proto' })
 		end,
 	},
 	{
