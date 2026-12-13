@@ -58,7 +58,8 @@ end
 
 source ~/.config/fish/auto-Hypr.fish
 
-# Pi
+# Path
+fish_add_path "/home/niko/go/bin"
 fish_add_path "/home/niko/.pi/agent/bin"
 
 if set -q WSL_DISTRO_NAME
