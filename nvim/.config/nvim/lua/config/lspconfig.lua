@@ -5,6 +5,7 @@ vim.lsp.enable("gopls")
 vim.lsp.enable("tinymist")
 vim.lsp.enable("ruff")
 vim.lsp.enable("basedpyright")
+vim.lsp.enable("lemminx")
 
 -- Swift / Apple development (sourcekit-lsp ships with the Swift toolchain)
 vim.lsp.config("sourcekit", {
@@ -80,7 +81,7 @@ vim.api.nvim_create_autocmd("BufWritePre", {
 
 vim.api.nvim_create_autocmd("BufWritePre", {
 	-- pattern = { "*.go", "*.lua", "*.php" },
-	pattern = { "*.go", "*.lua", "*.swift", "*.py" },
+	pattern = { "*.go", "*.lua", "*.swift", "*.py", "*.svg" },
 	callback = function()
 		vim.lsp.buf.format({ async = false })
 	end,

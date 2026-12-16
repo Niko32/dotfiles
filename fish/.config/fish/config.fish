@@ -1,3 +1,5 @@
+set -gx EDITOR /usr/bin/nvim
+
 # Commands to run in interactive sessions can go here
 if status is-interactive
     # Path
@@ -29,6 +31,16 @@ if status is-interactive
 		abbr -a cdw 'cd /mnt/c/Users/nikok'
 	end
 
+	abbr -a startpostgres 'sudo docker run -d \
+  --name postgres-dev \
+  -e POSTGRES_USER=niko \
+  -e POSTGRES_PASSWORD=niko \
+  -e POSTGRES_DB=postgres \
+  -p 5432:5432 \
+  -v pgdata:/var/lib/postgresql \
+  --restart unless-stopped \
+  postgres:19'
+
     # Aliases
     # kitty doesn't clear properly so we need to do this weird printing
     alias clear "printf '\033[2J\033[3J\033[1;1H'"
@@ -46,7 +58,8 @@ end
 
 source ~/.config/fish/auto-Hypr.fish
 
-# Pi
+# Path
+fish_add_path "/home/niko/go/bin"
 fish_add_path "/home/niko/.pi/agent/bin"
 
 if set -q WSL_DISTRO_NAME
