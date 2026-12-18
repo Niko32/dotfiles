@@ -1,4 +1,5 @@
 set -gx EDITOR /usr/bin/nvim
+set -gx AW_SYNC_DIR "/mnt/Magenta Cloud/.aw-sync"
 
 # Commands to run in interactive sessions can go here
 if status is-interactive

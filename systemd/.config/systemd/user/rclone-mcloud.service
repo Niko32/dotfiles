@@ -1,0 +1,17 @@
+[Unit]
+Description=Rclone mount for Magenta Cloud (mcloud)
+After=network-online.target
+
+[Service]
+Type=notify
+ExecStart=/usr/bin/rclone mount mcloud: "/mnt/Magenta Cloud" \
+  --config %h/.config/rclone/rclone.conf \
+  --vfs-cache-mode full \
+  --vfs-cache-max-age 24h \
+  --dir-cache-time 5m
+ExecStop=/usr/bin/fusermount3 -u "/mnt/Magenta Cloud"
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=default.target
