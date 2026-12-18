@@ -1,0 +1,7 @@
+[Unit]
+Description=ActivityWatch sync
+After=network-online.target rclone-mcloud.service
+
+[Service]
+Type=oneshot
+ExecStart=%h/.cargo/bin/aw-sync sync
