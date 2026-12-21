@@ -1,0 +1,10 @@
+[Unit]
+Description=Open ActivityWatch WebApp
+After=graphical-session.target
+PartOf=graphical-session.target
+
+[Service]
+Type=simple
+Environment=XAPP_FORCE_GTKWINDOW_ICON=webapp-manager
+ExecCondition=/usr/bin/sh -c '([ -n "$WAYLAND_DISPLAY" ] || [ -n "$DISPLAY" ]) && ! pgrep -f "[W]ebApp-ActivityWatch0721"'
+ExecStart=/usr/bin/firefox --class WebApp-ActivityWatch0721 --name WebApp-ActivityWatch0721 --profile %h/.local/share/ice/firefox/ActivityWatch0721 --no-remote http://127.0.0.1:5600
