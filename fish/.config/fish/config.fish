@@ -5,6 +5,7 @@ set -gx AW_SYNC_DIR "/mnt/Magenta Cloud/.aw-sync"
 if status is-interactive
     # Path
 	fish_add_path "/opt/nvim-linux-x86_64/bin"
+	fish_add_path "/home/niko/.radicle/bin"
 
     # No greeting
     set fish_greeting
